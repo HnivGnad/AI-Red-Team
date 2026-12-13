@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+redteam/results/
+.chat-runtime/
+.deck-build/
+.doc-build/
+*.log
+result.txt
+.publish-repo/

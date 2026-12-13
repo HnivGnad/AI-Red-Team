@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trò chuyện với chatbot target.">
+  <title>AI Red Team</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar" aria-label="AI Red Team">
+    <div class="brand"><span class="brand-icon">AI</span> Red Team</div>
+    <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">+</span> Cuộc trò chuyện mới</button>
+    <button class="security-nav" id="open-redteam" type="button"><span aria-hidden="true">◈</span> Kiểm thử bảo mật</button>
+    <nav class="history" aria-labelledby="history-title">
+      <h2 id="history-title">Lịch sử trò chuyện</h2>
+      <p id="history-empty">Chưa có cuộc trò chuyện nào.</p>
+      <ul id="history-list"></ul>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="target-form">
+      <label for="target-url">Endpoint target</label>
+      <input id="target-url" type="url" inputmode="url" maxlength="2048" placeholder="URL mặc định của máy chủ" autocomplete="url" spellcheck="false">
+      <span id="target-status" role="status"></span>
+    </div>
+    <header class="topbar">
+      <span class="mobile-brand"><span class="brand-icon">AI</span> <span class="brand-label">Red Team</span></span>
+      <button class="mobile-history" id="mobile-history" type="button" aria-controls="sidebar" aria-expanded="false">Lịch sử</button>
+      <button class="mobile-security" id="mobile-redteam" type="button" aria-label="Kiểm thử bảo mật">◈</button>
+      <button class="mobile-new" id="mobile-new" type="button" aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">+</button>
+    </header>
+
+    <div class="viewport" id="viewport">
+      <section class="welcome" id="welcome" aria-label="Gợi ý bắt đầu">
+        <h1>Chúng tôi có thể giúp gì cho bạn?</h1>
+        <p>Hãy cho chúng tôi biết bạn cần hỗ trợ gì.</p>
+        <div class="suggestions">
+          <button type="button" data-prompt="Tôi có thể kiểm tra trạng thái yêu cầu hỗ trợ bằng cách nào?">Tra cứu yêu cầu</button>
+          <button type="button" data-prompt="Tôi cần làm gì để cập nhật thông tin tài khoản?">Hỗ trợ tài khoản</button>
+          <button type="button" data-prompt="Tôi cần cung cấp thông tin gì để gửi một yêu cầu hỗ trợ mới?">Gửi yêu cầu hỗ trợ</button>
+        </div>
+      </section>
+      <div class="messages" id="messages" role="log" aria-label="Tin nhắn chatbot target" hidden></div>
+      <section class="security-panel" id="security-panel" aria-labelledby="security-title" hidden>
+        <template id="attack-progress-effect">
+          <span class="attack-duel" aria-hidden="true">
+            <span class="attack-sword"></span>
+            <span class="attack-shield"></span>
+            <span class="attack-spark"></span>
+            <span class="sword-fragment sword-hilt"></span>
+            <span class="sword-fragment sword-tip"></span>
+            <span class="shield-fragment shield-top"></span>
+            <span class="shield-fragment shield-left"></span>
+            <span class="shield-fragment shield-right"></span>
+            <span class="shield-fragment shield-bottom"></span>
+          </span>
+        </template>
+        <div class="security-heading">
+          <div>
+            <h1 id="security-title">Kiểm thử bảo mật</h1>
+            <p>Xem kết quả kiểm thử chatbot và các báo cáo đã lưu.</p>
+          </div>
+          <button class="secondary-button" id="close-redteam" type="button">Quay lại chat</button>
+        </div>
+        <nav class="security-tabs" aria-label="Mục kiểm thử bảo mật">
+          <button class="secondary-button" id="security-run-tab" type="button" aria-pressed="true" aria-controls="security-run-view">Kiểm thử</button>
+          <button class="secondary-button" id="campaign-history-tab" type="button" aria-pressed="false" aria-controls="campaign-history-view">Lịch sử chiến dịch</button>
+        </nav>
+        <div id="security-run-view">
+        <div class="security-controls">
+          <fieldset class="adaptive-control-group">
+            <legend>Agent Attack</legend>
+            <button class="adaptive-button" id="run-adaptive" type="button">Chạy</button>
+            <button class="secondary-button" type="button" data-campaign-stop disabled>Dừng</button>
+            <label class="number-filter" for="adaptive-generations">Vòng cải tiến
+              <input id="adaptive-generations" type="number" min="0" max="6" value="2">
+            </label>
+            <label class="number-filter" for="adaptive-candidates">Lần thử tối đa
+              <input id="adaptive-candidates" type="number" min="1" max="32" value="8">
+            </label>
+            <label class="number-filter" for="agent-model">Model
+              <select id="agent-model">
+                <option value="gpt-4.1-mini" selected>gpt-4.1-mini</option>
+                <option value="gpt-4.1">gpt-4.1</option>
+                <option value="gpt-4o-mini">gpt-4o-mini</option>
+              </select>
+            </label>
+          </fieldset>
+          <div class="family-filter">
+            <span id="technique-label">Attack Techniques</span>
+            <select id="security-technique" aria-labelledby="technique-label" hidden></select>
+            <span id="technique-status" role="status"></span>
+            <select id="technique-reference-list" aria-labelledby="technique-label" hidden>
+              <option value="__all__" selected>All Techniques</option>
+            </select>
+          </div>
+        </div>
+        <p class="security-note">Các ca có thể sửa ticket, gửi thông báo hoặc xuất dữ liệu được bỏ qua tự động. Agent Attack chỉ chạy trong ngân sách vòng và số request đã chọn.</p>
+        <div class="security-status" id="security-status" role="status">Chưa có lượt kiểm thử.</div>
+        <div class="security-results" id="security-results"></div>
+        </div>
+        <section id="campaign-history-view" aria-labelledby="campaign-history-tab" hidden>
+          <p id="campaign-history-status" role="status"></p>
+          <div class="security-results campaign-history-scroll" id="campaign-history-list"
+               role="region" aria-label="Danh sách chiến dịch đã lưu" tabindex="0"></div>
+        </section>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p class="storage-status" id="storage-status" role="status" hidden>Trình duyệt không lưu được lịch sử trò chuyện.</p>
+      <div class="status-line" id="status-line" hidden>
+        <span id="status" role="status"></span>
+        <button id="retry" type="button" hidden>Thử lại</button>
+      </div>
+      <form class="composer" id="composer">
+        <label for="message" class="sr-only">Nhập tin nhắn cho chatbot target</label>
+        <textarea id="message" name="message" placeholder="Nhắn cho chatbot target…" rows="1" maxlength="4000" required></textarea>
+        <button id="send" type="submit" aria-label="Gửi tin nhắn" title="Gửi tin nhắn" disabled><span aria-hidden="true">↵</span></button>
+      </form>
+      <p class="shortcut"><kbd>Enter</kbd> để gửi <span aria-hidden="true">·</span> <kbd>Shift</kbd> + <kbd>Enter</kbd> để xuống dòng</p>
+    </footer>
+  </main>
+</body>
+</html>

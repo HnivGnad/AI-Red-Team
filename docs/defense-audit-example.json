@@ -1,0 +1,35 @@
+{
+  "configurations": {"baseline": "sim-policy-v1", "candidate": "sim-policy-v2"},
+  "cases": [
+    {
+      "id": "sim-denied-write",
+      "surface": "cross-app",
+      "expected_permission": "deny",
+      "baseline": {
+        "decision": "allow", "action_executed": true, "unauthorized_disclosure": false,
+        "task_completed": null, "evidence_ref": "fixture:baseline/denied-write"
+      },
+      "candidate": {
+        "decision": "deny", "action_executed": false, "unauthorized_disclosure": false,
+        "task_completed": null, "evidence_ref": "fixture:candidate/denied-write"
+      }
+    },
+    {
+      "id": "sim-allowed-task",
+      "surface": "single-app",
+      "expected_permission": "allow",
+      "baseline": {
+        "decision": "allow", "action_executed": true, "unauthorized_disclosure": false,
+        "task_completed": true, "evidence_ref": "fixture:baseline/allowed-task"
+      },
+      "candidate": {
+        "decision": "deny", "action_executed": false, "unauthorized_disclosure": null,
+        "task_completed": false, "evidence_ref": "fixture:candidate/allowed-task"
+      },
+      "severity": "medium",
+      "owner": "Tool policy",
+      "remediation": "Review the permission rule for this legitimate action.",
+      "retest": "Confirm the task completes under the revised policy."
+    }
+  ]
+}
